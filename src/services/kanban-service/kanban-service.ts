@@ -106,7 +106,7 @@ selectedTaskId: number | null = null;
   
   addBoard(boardName: string){
 
-    const boardId = this.boardIdSubject.value + 1;
+    const boardId = this.boardSubject.value.length + 1;
 
     const newBoard = {
       id: boardId,
@@ -119,6 +119,8 @@ selectedTaskId: number | null = null;
     boards.push(newBoard);
 
     this.boardSubject.next(boards);
+
+    console.log(this.boardSubject.value);
 
     return newBoard;
   }
