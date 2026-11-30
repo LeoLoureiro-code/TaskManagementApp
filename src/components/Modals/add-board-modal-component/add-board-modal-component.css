@@ -19,6 +19,7 @@
     min-width: 21rem;
     max-width: 30rem;
     border-radius: 5px;
+    position: relative;
 }
 
 .add_board_title{
@@ -58,9 +59,28 @@ label{
 
 input{
     max-width: 26rem;
+    width: 100%;
+    padding: 0.5rem;
+    position: relative;
     height: 2.5rem;
     border-radius: 5px;
     border: 0.5px solid var(--text-secondary-color);
+}
+
+.column_div{
+    position: relative;
+    margin-top: 1rem;
+}
+
+.delete_column_button{
+    position: absolute;
+    right: 3%;
+    top: 30%;
+    border: none;
+}
+
+.delete_column_button:hover{
+    cursor: pointer;
 }
 
 .add_board_column_button, .create_board_button{

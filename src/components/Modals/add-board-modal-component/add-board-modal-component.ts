@@ -11,7 +11,7 @@ import { KanbanService } from '../../../services/kanban-service/kanban-service';
 export class AddBoardModalComponent {
 
 
-  constructor(private kanbanService: KanbanService){
+  constructor(private kanbanService: KanbanService) {
 
   }
 
@@ -23,11 +23,25 @@ export class AddBoardModalComponent {
 
   boardForm = new FormGroup({
     name: new FormControl(''),
+    columns: new FormArray<FormControl<string>>([])
   });
 
-  addBoard(){
+  get columns(): FormArray {
+    return this.boardForm.controls.columns;
+  }
+
+  addColumn() {
+    this.columns.push(new FormControl('', { nonNullable: true }));
+  }
+
+  removeColumn(index: number) {
+    this.columns.removeAt(index);
+  }
+
+  addBoard() {
     const boardName = this.boardForm.controls.name.value ?? '';
-    this.kanbanService.addBoard(boardName);
+    const columns = this.boardForm.controls.columns.value;
+    this.kanbanService.addBoard(boardName, columns);
     this.closeModal();
   }
 }

@@ -4,10 +4,33 @@
         <button class="close_button" (click)="closeModal()">
             <img src="assets/icon-close.svg" alt="close icon" >
         </button>
-        <form action="" class="add_board_form" [formGroup]="boardForm" (ngSubmit)="addBoard()">
-            <label for="name">Name</label>
-            <input type="text" class="add_board_name" id="name" name="name" formControlName="name">
-            <button class="btn create_board_button">Create New Board</button>
-        </form>
+        <form class="add_board_form" [formGroup]="boardForm" (ngSubmit)="addBoard()">
+
+    <label for="name">Name</label>
+    <input type="text" class="add_board_name" id="name" formControlName="name" placeholder="Board name">
+    <label>Board Columns</label>
+    <div formArrayName="columns">
+        @for (column of columns.controls; track $index) {
+            <div class="add_board_column_div">
+
+                <div class="column_div">
+                    <input type="text" class="add_board_column" [formControlName]="$index" placeholder="Column name">
+
+                    <button type="button" class="delete_column_button" (click)="removeColumn($index)">
+                        <img src="assets/icon-close.svg" alt="Remove column">
+                    </button>
+                </div>
+
+            </div>
+        }
+    </div>
+    <button type="button" class="btn add_board_column_button" (click)="addColumn()">
+        + Add New Column
+    </button>
+
+    <button type="submit" class="btn create_board_button">
+        Create New Board
+    </button>
+</form>
     </div>
 </div>
