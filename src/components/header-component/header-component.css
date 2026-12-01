@@ -17,6 +17,11 @@ header{
     gap: 1rem;
 }
 
+.add_button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 h2{
     font-size: 1rem;
 }
