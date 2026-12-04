@@ -1,7 +1,3 @@
-<!--
-  To do:
--->
-
 <div class="board_div">
   <!-- Show this when the board selected has no columns-->
   @if(selectedBoard){
@@ -10,7 +6,7 @@
     <p class="no_board_paragraph">
       This board is empty. Create a new column to get started.
     </p>
-    <button class="btn add_button">
+    <button class="btn add_button" (click)="addNewColumn()">
       <img src="assets/icon-cross.svg" alt="cross icon">
       Add New Column
     </button>
@@ -34,7 +30,7 @@
   </ul>
 </div>
 }
-<button class="add_column_button" >+ New Column</button>
+<button class="add_column_button" (click)="addNewColumn()">+ New Column</button>
 }
 
 }
