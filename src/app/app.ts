@@ -24,11 +24,17 @@ export class App {
   protected readonly title = signal('TaskManagementApp');
 
   activeModal: ModalConfig | null = null;
+  isSidebarVisible = false;
 
+  toggleSidebar() {
+    this.isSidebarVisible = !this.isSidebarVisible;
+    console.log('Sidebar visible:', this.isSidebarVisible);
+  }
 
   openModal(config: ModalConfig) {
+     console.log('2. AppComponent recibió:', config);
     this.activeModal = config;
-
+     console.log('3. activeModal:', this.activeModal);
   }
 
   closeModal() {
