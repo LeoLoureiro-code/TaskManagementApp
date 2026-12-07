@@ -11,6 +11,7 @@ import { AddBoardModalComponent } from '../components/Modals/add-board-modal-com
 import { EditBoardModalComponent } from '../components/Modals/edit-board-modal-component/edit-board-modal-component';
 import { DeleteBoardModalComponent } from '../components/Modals/delete-board-modal-component/delete-board-modal-component';
 import { ModalConfig } from '../interfaces/ModalConfig';
+import { Task } from '../interfaces/Task';
 
 
 @Component({
@@ -25,11 +26,22 @@ export class App {
 
   activeModal: ModalConfig | null = null;
   isSidebarVisible = false;
+  selectedTask: Task | undefined;
 
   toggleSidebar() {
     this.isSidebarVisible = !this.isSidebarVisible;
     console.log('Sidebar visible:', this.isSidebarVisible);
   }
+
+  openTaskModal(event: { config: ModalConfig; task: Task }) {
+    console.log('App recibió la tarea:', event.task);
+
+    this.selectedTask = event.task;
+
+    console.log('Tarea guardada:', this.selectedTask);
+
+    this.openModal(event.config);
+}
 
   openModal(config: ModalConfig) {
      console.log('2. AppComponent recibió:', config);

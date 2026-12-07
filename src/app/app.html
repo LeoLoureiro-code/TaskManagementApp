@@ -8,7 +8,7 @@
          (toggleSidebar)="toggleSidebar()">
     </header-component>
     <board-component
-        (openModalTask)="openModal($event)">
+       (openModalTask)="openTaskModal($event)">
     </board-component>
 </div>
 
@@ -23,6 +23,7 @@
 
     @case ('show-task') {
         <show-task-modal-component
+            [task]="selectedTask"
             (close)="closeModal()">
         </show-task-modal-component>
     }
