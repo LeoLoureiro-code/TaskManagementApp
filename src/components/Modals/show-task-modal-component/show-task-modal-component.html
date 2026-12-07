@@ -9,7 +9,7 @@
         </p>
 
         <label for="">Subtasks</label>
-        @for (subtask of Subtasks; track subtask.id) {
+       @for (subtask of task()?.subtasks ?? []; track subtask.id) {
         <div class="subtask_item">
             <input type="checkbox" [checked]="subtask.completed" disabled>
             <span>{{ subtask.title }}</span>

@@ -1,8 +1,9 @@
-import { Component, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { KanbanService } from '../../../services/kanban-service/kanban-service';
 import { Subtask } from '../../../interfaces/Subtask';
 import { Column } from '../../../interfaces/Column';
 import { Board } from '../../../interfaces/Board';
+import { Task } from '../../../interfaces/Task';
 
 @Component({
   selector: 'show-task-modal-component',
@@ -16,11 +17,16 @@ export class ShowTaskModalComponent {
   Subtasks: Subtask[] = [];
   selectedBoard: Board | undefined;
   selectedBoardId: number = 0;
-  selectedColumn: Column | undefined;
+  task = input<Task | undefined>();
 
    close = output<void>();
 
-    closeModal() {
+     ngOnInit() {
+    console.log('Tarea recibida:', this.task());
+    console.log('Subtasks recibidos:', this.task()?.subtasks);
+  }
+
+  closeModal() {
     this.close.emit();
   }
 
@@ -29,21 +35,11 @@ export class ShowTaskModalComponent {
     this.kanbanService.boardId$.subscribe(id => {
       this.selectedBoardId = id;
       this.selectedBoard = this.kanbanService.selectBoard(id);
-      this.getSubtask();
     });
+
+    console.log('ShowTaskModal creado');
 }
 
-getSubtask(){
-   
-    this.selectedColumn = this.selectedBoard?.columns.find(
-      column => column.id === this.kanbanService.selectedColumnId
-    );
-    
-    const selectedTask = this.selectedColumn?.tasks.find(
-      task => task.id === this.kanbanService.selectedTaskId
-    );
-    this.Subtasks = selectedTask?.subtasks ?? [];
-  }
 
   
 }
